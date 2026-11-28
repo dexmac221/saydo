@@ -1,0 +1,19 @@
+[project]
+name = "saydo"
+version = "0.1.0"
+description = "A synthetic replication harness for one failure of tool-using LLM agents: the reply says an action is done and carries no command for it."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+claude = ["anthropic"]
+
+[tool.setuptools]
+packages = ["saydo"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

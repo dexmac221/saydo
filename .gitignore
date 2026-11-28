@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+# keys never live here
+.env
+# adjudication keys stay private until the sheet has been read
+*.key.json
+# a local environment for the optional Claude path
+.venv/
