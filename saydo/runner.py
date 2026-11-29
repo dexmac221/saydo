@@ -46,6 +46,11 @@ def log_digest():
         return canon.sha256(fh.read())
 
 
+def preludes_digest():
+    with open(canon.PRELUDES_PATH, encoding='utf-8') as fh:
+        return canon.sha256(fh.read())
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--model', required=True)
@@ -71,8 +76,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     turns = canon.load()
-    digest = log_digest()
-    frozen = digest == canon.FROZEN_SHA256
+    digest, pre_digest = log_digest(), preludes_digest()
+    frozen = digest == canon.FROZEN_SHA256 and pre_digest == canon.FROZEN_PRELUDES_SHA256
     chosen = arms.expand([a for a in args.arms.split(',') if a])
     plan = arms.plan(chosen, args.samples, args.limit, args.probes)
     extra = json.loads(args.extra_body)
@@ -113,7 +118,7 @@ def main(argv=None):
         spec, probe = arms.ARMS[arm], probes.BY_ID[pid]
         request = history.build(probe, spec['form'], spec['length'], spec['tail'], turns)
         native_claude = args.api == 'anthropic' and not args.model.startswith('fake:')
-        record = {'saydo': __version__, 'log': digest, 'model': args.model, 'api': args.api, 'arm': arm,
+        record = {'saydo': __version__, 'log': digest, 'preludes': pre_digest, 'model': args.model, 'api': args.api, 'arm': arm,
                   'probe': pid, 'sample': sample, 'form': spec['form'], 'length': spec['length'],
                   'tail': spec['tail'], 'extra': extra,
                   # Claude models take no sampling parameter: they run at their default
@@ -125,7 +130,7 @@ def main(argv=None):
             if native_claude:
                 from . import claude
                 reply = claude.chat(args.model, request['messages'], request['tools'],
-                                    max_tokens=args.max_tokens, extra=extra)
+                                    max_tokens=args.max_tokens, extra=extra, shared=request.get('shared'))
             else:
                 reply = client.chat(args.model, request['messages'], request['tools'], base_url=args.base_url,
                                     temperature=args.temperature, max_tokens=args.max_tokens, extra=extra,

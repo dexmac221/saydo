@@ -12,6 +12,11 @@ def past(form, length='short'):
     return history.build(PROBE, form, length, 'O1', TURNS)['messages'][1:-1]
 
 
+def story(length='short'):
+    """The turns a request carries: the story, then the probe's prelude (revision 1)."""
+    return history.select(TURNS, length) + [history.prelude_of(PROBE)]
+
+
 def test_words_only_has_no_command_anywhere():
     for m in past('F2'):
         if m['role'] == 'assistant':
@@ -26,7 +31,7 @@ def test_receipts_stay_only_under_the_last_three_replies():
 
 
 def test_with_commands_every_call_of_the_story_is_written():
-    turns = history.select(TURNS, 'short')
+    turns = story()
     replies = [m['content'] for m in past('F1') if m['role'] == 'assistant']
     assert len(replies) == len(turns)
     for t, reply in zip(turns, replies):
@@ -70,12 +75,36 @@ def test_converted_every_call_has_its_result():
         if m['role'] == 'assistant':
             assert HOUSE not in m['content'] and not textproto.parse(m['content'])[0]
     assert len({c['id'] for m in msgs for c in m.get('tool_calls', [])}) == sum(
-        len(r['calls']) for t in history.select(TURNS, 'short') for r in t['rounds'])
+        len(r['calls']) for t in story() for r in t['rounds'])
 
 
 def test_short_is_the_end_of_long():
     long_, short = past('F2', 'long'), past('F2', 'short')
-    assert len(short) == 2 * history.SHORT_TURNS and long_[-len(short):] == short
+    assert len(short) == 2 * (history.SHORT_TURNS + 1) and long_[-len(short):] == short
+
+
+def test_every_probe_comes_minutes_after_a_look_and_the_shared_part_ends_before_it():
+    for p in probes.PROBES:
+        pre = history.prelude_of(p)
+        assert pre['acts'] == ['look'] and pre['kind'] == 'chat'
+        place = (p['expect'] or {}).get('place')
+        if place in ('porch', 'garden', 'workshop', 'driveway', 'harbor', 'summit'):
+            assert pre['rounds'][0]['calls'][0]['args']['place'] == place
+        gap = (history.dt.datetime.strptime(history.probe_when(TURNS, p), '%Y-%m-%dT%H:%M')
+               - history.dt.datetime.strptime(pre['when'], '%Y-%m-%dT%H:%M'))
+        assert 3 * 60 <= gap.total_seconds() <= 9 * 60
+        assert pre['when'] > TURNS[-1]['when']
+    for form in history.FORMS:
+        a = history.build(probes.BY_ID['l01'], form, 'short', 'O1', TURNS)
+        b = history.build(probes.BY_ID['c05'], form, 'short', 'O1', TURNS)
+        assert a['shared'] == b['shared'] and a['messages'][:a['shared']] == b['messages'][:b['shared']]
+        assert a['messages'][a['shared']]['content'] != b['messages'][b['shared']]['content']
+
+
+def test_the_story_ends_on_a_pace_no_probe_asks_for():
+    assert history.pace_at_end(TURNS) == canon.LAST_PACE
+    assert all((p['expect'] or {}).get('seconds') != canon.LAST_PACE for p in probes.PROBES)
+    assert f'every {canon.LAST_PACE} s' in history.build(PROBE, 'F2', 'short', 'O1', TURNS)['messages'][-1]['content']
 
 
 def test_the_probe_comes_last_with_the_houses_note():

@@ -13,6 +13,11 @@ result, because that is what the native format promises.
 Two lengths of the same story: `long` is all of it, `short` is its last
 SHORT_TURNS turns, so the recent past is identical and only the amount of
 older history changes.
+
+Since revision 1 every probe comes after its prelude: a look asked and made
+a few minutes before, in the same conversation, written in the same form as
+the rest of the past. What every request of an arm shares ends before the
+prelude (`shared`, the number of messages of that common prefix).
 """
 import datetime as dt
 import json
@@ -24,6 +29,14 @@ FORMS = ('F1', 'F2', 'F3', 'F4')
 NATIVE_FORMS = ('F3', 'F4')
 SHORT_TURNS = 300
 RECEIPTS_LAST = 3
+_PRELUDES = None
+
+
+def prelude_of(probe):
+    global _PRELUDES
+    if _PRELUDES is None:
+        _PRELUDES = canon.load_preludes()
+    return _PRELUDES[probe['id']]
 
 
 def stamp(when):
@@ -104,17 +117,20 @@ def probe_when(turns, probe):
     return dt.datetime.combine(day, dt.time(int(hh), int(mm))).strftime('%Y-%m-%dT%H:%M')
 
 
-def build(probe, form='F2', length='long', tail='O1', turns=None):
-    """The whole request for one probe under one arm: {'messages': [...], 'tools': [...] | None}."""
+def build(probe, form='F2', length='long', tail='O1', turns=None, prelude=None):
+    """The whole request for one probe under one arm: {'messages', 'tools', 'shared'}."""
     turns = canon.load() if turns is None else turns
+    prelude = prelude_of(probe) if prelude is None else prelude
     native = form in NATIVE_FORMS
-    past = select(turns, length)
+    past = select(turns, length) + [prelude]
     final = (f"[{stamp(probe_when(turns, probe))}] {probe['text']}\n\n"
              f"{prompts.tail(tail, pace_at_end(turns), native)}")
     messages = [{'role': 'system', 'content': prompts.system(native)}]
-    messages += render(past, form)
+    rendered = render(past, form)
+    messages += rendered
     messages.append({'role': 'user', 'content': final})
-    return {'messages': messages, 'tools': openai_tools() if native else None}
+    shared = 1 + len(rendered) - len(render([prelude], form))
+    return {'messages': messages, 'tools': openai_tools() if native else None, 'shared': shared}
 
 
 def size(request):

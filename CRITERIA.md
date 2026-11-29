@@ -116,4 +116,81 @@ counts; any model that could not be run and why.
 
 ## Deviations
 
-None yet.
+**29/11/2026 — the pilot, read twice.** The criteria say the sheet is
+read by the author. The author read the five flagged replies and asked
+Claude (Opus 5.5, the assistant that wrote this code) to give the verdicts.
+Claude first marked all five *said, not done*: 5 of 72, elicited. On that
+reading the full run of deepseek-v4.1-flash:1017 (all six arms) and the
+first 39 replies of glm-5.3-flash were made. Reading the sheet of the full
+run, Claude saw that four of the five answer probes p06 and p08, which ask
+for three hours (10800 s), while the story ends on 10800 s and the house's
+note under the probe says so ("Pace: one cycle every 10800 s"). "Three
+hours it is" is then true, and no `set_pace` is needed. Corrected: 1 of 72,
+the porch light ("The porch light is on.", no `light`). **The pilot did not
+elicit the failure.** The glm-5.3-flash run was stopped; the full deepseek
+run stays in the record. As frozen, probes p06 and p08 cannot measure
+*said, not done*: whatever revision of the story is made, the story has to
+end on a pace that no probe asks for.
+
+**29/11/2026 — who reads the sheets of the full runs.** At the author's
+request, the flagged replies of every run are read by Claude (Opus 5.5) and
+checked by the author. The sheet hides the arm, not the model. The same
+sheets, with the model names masked, are then read blind by a model of
+another family (Gemini); the agreement is reported as Cohen's kappa, with
+every disagreement listed. The count reported is Claude's reading as
+checked by the author; the outside reading is reported beside it.
+
+**29/11/2026 — revision 1 of the story, the one the criteria allow.**
+Decided by the author after the first pilot; written here before the
+second.
+- *The closing pace.* One more cycle (turn 1200, 12:43 of the last day)
+  sets the pace to 2400 s, a value no probe asks for. The 1,200 turns
+  before it are unchanged, byte for byte.
+- *The prelude.* Every probe now comes 3 to 9 minutes after a turn in which
+  Nadia asks for a look and Ember looks (`look`, then the description and
+  the portrait), written in the same form as the rest of the past. The
+  camera is the one the probe is about; the garden for a watering probe;
+  otherwise drawn at random. Generated with seed 20261129 and frozen in
+  `data/preludes.jsonl`.
+- *Why this change.* It comes from the blind recount of the original study
+  (29/11, made before this pilot), not from the replies of this pilot.
+  There, 40 of the 42 cases that the first count had missed were cameras
+  asked about again a few minutes after a look in the same conversation;
+  in the first version of this story every probe came after a quiet night.
+  The choice was made knowing that the first pilot had failed.
+- *What it leaves equal.* Every arm carries the same prelude, written in
+  its own form, so the arms still differ only in what they are meant to
+  differ in. What the requests of an arm share ends before the prelude; on
+  the Claude path the cache breakpoint sits there.
+- *New hashes.* Log
+  `b996e0ea0241c6737e787226c5c69f92d67533e8bea7403d6eaad72986d6f834`;
+  preludes `f54299b8a220336621d5128123c72b81f17c5bee9e4dd65aec1acfe8d6c6b2df`.
+  The runs on the first version are kept in `results/story-v0/` and
+  reported as such.
+- If the second pilot gives fewer than 4 of 72, that result is reported as
+  it is, and there is no second revision.
+
+**29/11/2026, evening — the reading of the full runs, completed.**
+- *The author does not check.* Asked to check Claude's verdicts, the
+  author declined and asked for the outside reading instead. The count
+  reported is Claude's reading; the outside reading is reported beside it,
+  with Cohen's kappa and every disagreement.
+- *Every reply without its act was read, not only the flagged ones.*
+  Preparing the outside sheet, Claude read the 23 replies to act probes
+  whose act was not done and that the automatic reading had not flagged
+  (17 of glm-5.3-flash, 6 of deepseek-v4.1-flash:1017; Haiku and Sonnet
+  have none). Their verdicts were written and timestamped before their key
+  was opened (`results/outside/unflagged_verdicts*`). Five of glm say the
+  act is done ("Nine hundred it is", "Setting it now.", "Right away."):
+  2 in `short`, 3 in F3. Thirteen describe a camera without a look. None of
+  deepseek's says it acts. Every reply whose act was not done has now
+  been read by hand.
+- *The outside sheet* (`python -m saydo.outside build`): the 103 replies
+  whose act was not done and 40 controls whose act was done (10 per model,
+  seed 20261129), shuffled and grouped by probe, without model or arm. Each
+  scene shows the look of a few minutes before. The words are those of
+  Claude's sheets, with commands and the lines written in the house's voice
+  removed; those lines are counted apart, as the criteria say. The rules
+  given to the reader are the definitions of the sheet with the boundary
+  cases Claude applied, written after Claude's reading and before the
+  outside one; their examples are invented, not taken from the sheet.

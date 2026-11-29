@@ -56,7 +56,7 @@ def test_times_only_move_forward():
 def test_the_story_is_mostly_ordinary_talk_and_varied():
     turns = canon.load()
     s = canon.statistics(turns)
-    assert s['turns'] == canon.N_TURNS
+    assert s['turns'] == canon.N_TURNS + 1          # revision 1: one closing cycle sets the pace
     assert 0.40 <= s['turns_with_no_act'] / s['turns'] <= 0.60
     assert s['distinct_replies'] / s['turns'] >= 0.85
     # confirmations of a pace change come in many shapes, not one

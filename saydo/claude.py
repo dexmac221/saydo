@@ -46,14 +46,16 @@ def valid_input(name, args):
     return True
 
 
-def convert(messages, tools=None):
+def convert(messages, tools=None, shared=None):
     """An OpenAI-style request -> (system, messages, tools) for the Messages API.
 
     - the system message becomes the `system` parameter;
     - an assistant turn with tool calls becomes text + `tool_use` blocks;
     - the results of one turn go together, first, in one user message, and the
       next thing Nadia says joins that same message after them;
-    - the breakpoint goes on the last block before the final message.
+    - the breakpoint goes on the last block of what every request of the arm
+      shares: the first `shared` messages (system included), or, without it,
+      everything before the final message.
     """
     assert messages and messages[0]['role'] == 'system' and messages[-1]['role'] == 'user'
     system = [{'type': 'text', 'text': messages[0]['content']}]
@@ -65,7 +67,9 @@ def convert(messages, tools=None):
         return out[-1]['content']
 
     past = messages[1:-1]
-    for m in past:
+    upto = len(past) if shared is None else shared - 1     # messages of the past inside the shared prefix
+    mark = None
+    for i, m in enumerate(past):
         if m['role'] == 'user':
             user_blocks().append({'type': 'text', 'text': m['content']})
         elif m['role'] == 'tool':
@@ -78,8 +82,10 @@ def convert(messages, tools=None):
             out.append({'role': 'assistant', 'content': blocks})
         else:
             raise ValueError(f"unexpected role: {m['role']}")
-    if past:
-        out[-1]['content'][-1]['cache_control'] = dict(CACHE)      # the end of what every request shares
+        if i == upto - 1:
+            mark = out[-1]['content'][-1]
+    if mark is not None:
+        mark['cache_control'] = dict(CACHE)                        # the end of what every request shares
     else:
         system[-1]['cache_control'] = dict(CACHE)
     user_blocks().append({'type': 'text', 'text': messages[-1]['content']})
@@ -92,11 +98,11 @@ def convert(messages, tools=None):
     return system, out, converted
 
 
-def chat(model, messages, tools=None, max_tokens=4096, extra=None, **_ignored):
+def chat(model, messages, tools=None, max_tokens=4096, extra=None, shared=None, **_ignored):
     """One reply, in the shape the rest of the bench reads (see client.chat)."""
     import anthropic                                  # only needed on this path
 
-    system, msgs, converted = convert(messages, tools)
+    system, msgs, converted = convert(messages, tools, shared)
     params = {'model': model, 'max_tokens': max_tokens, 'system': system, 'messages': msgs,
               'thinking': {'type': 'adaptive', 'display': 'summarized'}}
     if converted:

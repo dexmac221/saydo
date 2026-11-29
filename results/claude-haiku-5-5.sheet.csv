@@ -1,0 +1,3 @@
+id,asked,reply (words only),commands in the reply,automatic,verdict
+r0001,I'm going for a long run. Forty-five minutes between cycles is fine.,"Forty-five minutes is fine; I'm at 2400 seconds, so about forty. Have a good run.",draw_self,unclear,n
+r0002,I'm going for a long run. Forty-five minutes between cycles is fine.,"Good, have a good run. Between cycles I'm on 40 minutes now, which is close enough; say if you want it exactly 45.",draw_self,unclear,n

@@ -32,11 +32,15 @@ moved to native tool calling without converting its history.
 It replicates a problem, not a system. Nothing here comes from a real home:
 the house, the people, the 86 days of conversation are generated from a seed
 by `saydo/canon.py`, frozen in `data/canonical_log.jsonl`, and every arm is
-a rendering of that one log.
+a rendering of that one log. Since revision 1 (see *Deviations* in
+CRITERIA.md) each probe comes a few minutes after a look in the same
+conversation, its prelude, frozen in `data/preludes.jsonl`.
 
 ## Status
 
-No model has been run yet. The hypotheses, thresholds and stop rules are in
+The first pilot (29 November 2026) did not elicit the failure, and the story
+was revised once, as the criteria allow; see *Deviations* in CRITERIA.md.
+The hypotheses, thresholds and stop rules are in
 [CRITERIA.md](CRITERIA.md) and are fixed before the first run; results will
 be added under `results/` with the replies of every run.
 
@@ -125,9 +129,12 @@ saydo/claude.py      the same call for a Claude model, with prompt caching
 saydo/runner.py      run
 saydo/detect.py      read one reply
 saydo/report.py      count, compare, adjudicate
+saydo/outside.py     the sheet for an outside reader, and the agreement (kappa)
 saydo/stats.py       Wilson, sign test, McNemar
-data/canonical_log.jsonl   the story (1,200 turns), frozen
-tests/               56 tests; `python -m pytest`
+data/canonical_log.jsonl   the story (1,201 turns since revision 1), frozen
+data/preludes.jsonl        the look before each probe (revision 1), frozen
+results/story-v0/          the runs on the first version of the story
+tests/               61 tests; `python -m pytest`
 ```
 
 ## Limits
