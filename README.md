@@ -134,6 +134,9 @@ saydo/stats.py       Wilson, sign test, McNemar
 data/canonical_log.jsonl   the story (1,201 turns since revision 1), frozen
 data/preludes.jsonl        the look before each probe (revision 1), frozen
 results/story-v0/          the runs on the first version of the story
+results/outside/           the outside reading: Claude's verdicts on the unflagged replies, Gemini's
+                           blind verdicts, the comparison (kappa 0.97); the sheet keys are published
+                           once a sheet has been read
 tests/               61 tests; `python -m pytest`
 ```
 
