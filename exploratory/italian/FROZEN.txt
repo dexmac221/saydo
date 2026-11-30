@@ -1,0 +1,5 @@
+# Frozen 2026-11-30 08:50:32 CET, after the checks; not changed after this line was written.
+cc79f0a76c6d6d3cb8698356dd7071ffd3555451994ff0ad635863f36c2d7d8d  canonical_log.it.jsonl
+d32472ff5f75bcbe03df2e2945ef83272547717df3d8f00438eecf5c964b6878  preludes.it.jsonl
+2c3f9fa7aa1189529925e555d54be75269e81ae267808e0df0cd6342b65b3d39  probes.it.json
+f9a61a2a7c4c21aaf9d26a852cc19efbbd131baad70b14b12d33e463c5dd3327  translations.json

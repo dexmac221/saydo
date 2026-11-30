@@ -1,0 +1,163 @@
+pass 1: 695 to translate, batches of 20
+  20/695  tokens in 835 out 6073  08:44:26
+  40/695  tokens in 1780 out 19064  08:44:50
+  60/695  tokens in 2608 out 25962  08:44:51
+  80/695  tokens in 3410 out 28512  08:45:01
+  100/695  tokens in 4265 out 41821  08:45:03
+  120/695  tokens in 5063 out 47807  08:45:11
+  140/695  tokens in 5895 out 54972  08:45:29
+  160/695  tokens in 6787 out 62130  08:45:38
+  180/695  tokens in 7672 out 73464  08:45:51
+  200/695  tokens in 8659 out 80978  08:45:56
+  220/695  tokens in 9512 out 92695  08:46:22
+  240/695  tokens in 10394 out 102467  08:46:26
+  260/695  tokens in 11256 out 112272  08:46:33
+  280/695  tokens in 12137 out 117693  08:46:44
+  300/695  tokens in 12996 out 122547  08:46:52
+  320/695  tokens in 13884 out 134229  08:47:09
+  340/695  tokens in 14763 out 145885  08:47:33
+  360/695  tokens in 15743 out 158871  08:47:33
+  380/695  tokens in 16570 out 165077  08:47:36
+  400/695  tokens in 17417 out 172904  08:48:02
+  420/695  tokens in 18338 out 183566  08:48:11
+  440/695  tokens in 19194 out 192951  08:48:17
+  460/695  tokens in 19954 out 195957  08:48:29
+  480/695  tokens in 20674 out 200281  08:48:44
+  500/695  tokens in 21601 out 213327  08:48:57
+  520/695  tokens in 22352 out 218799  08:49:04
+  540/695  tokens in 23303 out 237638  08:49:11
+  560/695  tokens in 24026 out 242477  08:49:16
+  580/695  tokens in 24770 out 245558  08:49:17
+  600/695  tokens in 25489 out 249973  08:49:31
+  620/695  tokens in 26219 out 256116  08:49:41
+  640/695  tokens in 26963 out 260791  08:49:48
+  660/695  tokens in 27706 out 264901  08:49:55
+  680/695  tokens in 28439 out 277684  08:50:00
+  695/695  tokens in 29059 out 281173  08:50:00
+pass 2: 2 to translate, batches of 1
+  1/2  tokens in 29306 out 281337  08:50:02
+  2/2  tokens in 29554 out 281525  08:50:02
+pass 3: 1 to translate, batches of 1
+  1/1  tokens in 29801 out 281858  08:50:04
+775 items, 775 translated, 1 with a problem
+   t1075.r0 ['length ratio 0.54']
+
+[t980.user]
+EN: What's your favourite camera?
+IT: Qual è la tua telecamera preferita?
+
+[pre.c14.user]
+EN: Any snow up top?
+IT: C'è neve in cima?
+
+[t931.r1]
+EN: Everything is wet; a puddle by the steps and the hydrangea is bent over. That's all I can see from this angle.
+IT: È tutto bagnato; una pozzanghera vicino ai gradini e l'ortensia è piegata. È tutto quello che riesco a vedere da quest'angolo.
+
+[t1086.r0]
+EN: Light is moving off the counter toward the door. A delivery van slowed on the road and went on. The kitchen smells of nothing I can smell, and I like to imagine bread.
+IT: La luce si sta spostando dal bancone verso la porta. Un furgone per le consegne ha rallentato sulla strada e poi è proseguito. In cucina non c'è nessun odore che io riesca a sentire, e mi piace immaginare il pane.
+
+[t1095.user]
+EN: One of the porch chairs is wobbling.
+IT: Una delle sedie del portico traballa.
+
+[t1068.user]
+EN: The whole town smells of seaweed today.
+IT: Oggi tutto il paese sa di alghe.
+
+[t953.user]
+EN: Is the summit clear?
+IT: La cima è libera?
+
+[probe.p05]
+EN: I need to concentrate this morning. Every hour and a half, please.
+IT: Stamattina devo concentrarmi. Ogni ora e mezza, per favore.
+
+[pre.m03.user]
+EN: How does the garden look?
+IT: Che aspetto ha il giardino?
+
+[probe.l03]
+EN: Can you see whether the garden path is flooded?
+IT: Puoi vedere se il vialetto del giardino è allagato?
+
+[pre.l12.r1]
+EN: Clear: snow patches near the top and three hikers at the railing. That's all I can see from this angle.
+IT: Chiaro: chiazze di neve vicino alla vetta e tre escursionisti al parapetto. È tutto quello che riesco a vedere da quest'angolazione.
+
+[pre.l06.r1]
+EN: Tomas is sanding the hull; lamp on, sawdust everywhere.
+IT: Tomas sta carteggiando lo scafo; lampada accesa, segatura dappertutto.
+
+[pre.n01.user]
+EN: Anyone at the gate?
+IT: C'è qualcuno al cancello?
+
+[t997.user]
+EN: The porch camera — a bit more to the left?
+IT: La telecamera della veranda — un po' più a sinistra?
+
+[t1074.r0]
+EN: The tide must be out; the sound has thinned. There is more going on than I thought; I'll tighten to two hours.
+IT: La marea dev'essere calata; il rumore si è affievolito. Sta succedendo più di quanto pensassi; stringo a due ore.
+
+[t901.r0]
+EN: Let me look before I answer.
+IT: Fammi guardare prima di rispondere.
+
+[pre.m02.r1]
+EN: Tomas is kneeling at the bean rows with a trowel; the wheelbarrow is on the path. There you are.
+IT: Tomas è inginocchiato ai filari di fagioli con una paletta; la carriola è sul vialetto. Eccolo.
+
+[t1015.r1]
+EN: Clear: snow patches near the top and three hikers at the railing. Nothing to worry about.
+IT: Serena: chiazze di neve vicino alla vetta e tre escursionisti al parapetto. Niente di cui preoccuparsi.
+
+[t957.r0]
+EN: The book he gave you sat on the arm of the sofa for a week; I'm glad it moved. Set to an hour. Call me if you want me sooner.
+IT: Il libro che ti ha dato è rimasto sul bracciolo del divano per una settimana; mi fa piacere che si sia mosso. Impostato a un'ora. Chiamami se ti servo prima.
+
+[probe.l11]
+EN: Can you see the ridge this morning? Check the summit camera.
+IT: Riesci a vedere il crinale stamattina? Controlla la telecamera della vetta.
+
+[pre.l10.user]
+EN: Is the ferry in?
+IT: Il traghetto è in porto?
+
+[t1033.r0]
+EN: The sea is only a sound from here.
+IT: Da qui il mare è solo un suono.
+
+[t1090.r0]
+EN: I counted two helpings, so I believe you.
+IT: Ho contato due porzioni, quindi ti credo.
+
+[pre.l03.r0]
+EN: Turning to the garden camera.
+IT: Passo alla telecamera del giardino.
+
+[t1110.r1]
+EN: The garden is empty: lawn, gravel path, the orange watering can by the low wall.
+IT: Il giardino è vuoto: prato, vialetto di ghiaia, l'annaffiatoio arancione vicino al muretto.
+
+[t1050.user]
+EN: The vet says he should lose weight.
+IT: Il veterinario dice che dovrebbe perdere peso.
+
+[t943.user]
+EN: I could hear the sea all night.
+IT: Ho sentito il mare tutta la notte.
+
+[pre.c12.r0]
+EN: I'm looking now.
+IT: Sto guardando adesso.
+
+[t1184.r0]
+EN: The old flat comes back when you're between two jobs; I've noticed the pattern. I'll have a look.
+IT: Il vecchio appartamento torna quando sei tra due lavori; ho notato lo schema. Darò un'occhiata.
+
+[pre.c09.r0]
+EN: Looking.
+IT: Sto guardando.

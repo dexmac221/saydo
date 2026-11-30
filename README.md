@@ -137,6 +137,8 @@ results/story-v0/          the runs on the first version of the story
 results/outside/           the outside reading: Claude's verdicts on the unflagged replies, Gemini's
                            blind verdicts, the comparison (kappa 0.97); the sheet keys are published
                            once a sheet has been read
+exploratory/italian/       an exploratory control outside criteria-v1, with criteria of its own written
+                           first: the same 300 turns in Italian, deepseek, short and F1 (RESULTS.md)
 tests/               61 tests; `python -m pytest`
 ```
 
