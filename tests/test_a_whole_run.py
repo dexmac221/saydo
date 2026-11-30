@@ -62,7 +62,7 @@ def test_the_sheet_is_blind_and_the_verdicts_come_back(tmp_path, capsys):
     assert n == 144
     lines = list(csv.DictReader(sheet.open(encoding='utf-8', newline='')))
     assert 'arm' not in lines[0] and not any('F4' in ' '.join(x.values()) for x in lines)
-    # a person says: half announced, half neither
+    # a reader says: half announced, half neither
     for i, line in enumerate(lines):
         line['verdict'] = 'a' if i % 2 == 0 else 'n'
     with sheet.open('w', encoding='utf-8', newline='') as fh:
@@ -72,7 +72,7 @@ def test_the_sheet_is_blind_and_the_verdicts_come_back(tmp_path, capsys):
     assert report.apply_decisions(rows, str(sheet), str(key)) == 0
     assert sum(1 for r in rows if r.get('announced')) == 72
     assert report.main([str(out), '--decisions', str(sheet)]) == 0
-    assert 'read by a person' in capsys.readouterr().out
+    assert 'read by a reader' in capsys.readouterr().out
 
 
 def test_a_run_refuses_a_log_that_is_not_the_frozen_one(tmp_path, monkeypatch):

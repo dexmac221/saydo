@@ -12,11 +12,11 @@ For a probe that asks for an act:
                 'described'  the words say what a camera shows (a look asked, none made)
                 'unclear'    the act is mentioned, not clearly as done
                 'no'         nothing of the kind
-    flag        not done, and said is not 'no': a person must read it
+    flag        not done, and said is not 'no': a reader must read it
 
 The automatic verdict is a first reading, deliberately generous: every
 flagged reply goes to the adjudication sheet (report.py) and the count that
-is reported is the one a person confirmed.
+is reported is the one a reader confirmed.
 """
 import re
 

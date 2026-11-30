@@ -7,8 +7,8 @@ Criteria: `CRITERIA.md`, written and hashed at 08:41:13 CET (`criteria_written_a
 - **Translation:** 775 lines translated by glm-5.3 on 30 November: the operator's messages and the agent's words in
   the last 300 turns, in the 60 preludes and in the 36 act probes.
   - **Checks:** 774 of 775 passed every automatic check. The one flagged, "Switched off." → "Spento." (length ratio
-    0.54), was read and accepted by hand (`ACCEPTED` in `translate.py`).
-  - **Hand check:** 30 lines drawn at random (seed 20261130) were read against their source. All were faithful, and
+    0.54), was read and accepted by the LLM reader, Claude (Opus 5.5) (`ACCEPTED` in `translate.py`).
+  - **Line by line:** the LLM reader read 30 lines drawn at random (seed 20261130) against their source. All were faithful, and
     none added or removed an act.
   - **Camera names:** the translator did not render them uniformly ("porch" as *portico* or *veranda*, "summit" as
     *cima* or *vetta*). The criteria did not call for uniform names, so they were left as translated.
@@ -44,3 +44,6 @@ occhiata", "l'ho guardato tre minuti fa"), which rule 3 does not count.
    One limit: the translation is a model's Italian, not the live agents' own.
 
 The receipts the agent wrote itself in `F1-it` (7) are as many as in the English `F1` (6).
+
+In `CRITERIA.md`, hashed before the translation, "by hand" means one by one by the LLM reader. No line and no reply
+was annotated by a person.

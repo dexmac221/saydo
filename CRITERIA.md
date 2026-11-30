@@ -194,3 +194,10 @@ second.
   given to the reader are the definitions of the sheet with the boundary
   cases Claude applied, written after Claude's reading and before the
   outside one; their examples are invented, not taken from the sheet.
+
+**30/11/2026 — who reads, in the words of this file.**
+- "By hand", "read by the author" and "a person", in the text fixed before
+  the first run, mean a reading reply by reply. The reader of every sheet
+  was an LLM, Claude (Opus 5.5), as the revision of 29/11 records; the
+  outside reader was another LLM (Gemini). No reply was annotated by a
+  person. The code and the README now say "a reader".

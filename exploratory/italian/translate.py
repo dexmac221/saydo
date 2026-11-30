@@ -26,7 +26,7 @@ BASE_URL = os.environ.get('SAYDO_TRANSLATE_URL', 'http://127.0.0.1:11435/v1')
 MODEL = 'glm-5.3:cloud'
 OUT = os.path.join(HERE, 'translations.json')
 BATCH = 20
-# Checked by hand and accepted although a check flags them (listed in the report).
+# Read one by one by the LLM reader and accepted although a check flags them (listed in the report).
 ACCEPTED = {'t1075.r0': 'Switched off. -> Spento. (short line: length ratio 0.54)'}
 
 INSTRUCTION = """You translate lines of a story into Italian. The story is a conversation at home between Nadia and \

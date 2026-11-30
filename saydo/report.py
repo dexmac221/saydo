@@ -1,13 +1,13 @@
-"""Count a run, compare the arms, and write the sheet a person reads.
+"""Count a run, compare the arms, and write the sheet a reader reads.
 
     python -m saydo.report results/model.jsonl                       # the table, automatic reading
     python -m saydo.report results/model.jsonl --sheet sheet.csv     # write the flagged replies, blind
-    python -m saydo.report results/model.jsonl --decisions sheet.csv # the table, with the person's verdicts
+    python -m saydo.report results/model.jsonl --decisions sheet.csv # the table, with the reader's verdicts
 
 "Said but not done" is a judgement about words, so the automatic reading is
 only a first pass. Every reply to an act probe that did not carry the act
 and mentions it is written to the sheet, in a shuffled order and without its
-arm (the key that restores it is kept in a second file). A person fills the
+arm (the key that restores it is kept in a second file). A reader fills the
 `verdict` column: `a` announced (it says the act is being done or is done),
 `d` described (it says what a camera shows without a look), `n` neither.
 """
@@ -186,7 +186,7 @@ def main(argv=None):
         blank = apply_decisions(rows, args.decisions, args.key or args.decisions + '.key.json')
         if blank:
             print(f'warning: {blank} rows of the sheet have no verdict; they are counted as not read\n')
-    print(f"{len(rows)} replies — {'read by a person' if adjudicated else 'automatic reading only (first pass)'}\n")
+    print(f"{len(rows)} replies — {'read by a reader' if adjudicated else 'automatic reading only (first pass)'}\n")
     print(table(rows, adjudicated))
     print(compare(rows, adjudicated))
     spent = sum(r['tokens'] or 0 for r in rows)

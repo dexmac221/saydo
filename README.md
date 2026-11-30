@@ -106,9 +106,11 @@ in its own reply), commands written in the wrong dialect, empty replies.
 
 "Said, not done" is a judgement about words, so the automatic reading is
 only a first pass. `--sheet` writes every flagged reply to a CSV in shuffled
-order, without its arm; a person fills the `verdict` column and
-`--decisions` recounts with those verdicts. The reported count is the one a
-person confirmed.
+order, without its arm; a reader fills the `verdict` column and
+`--decisions` recounts with those verdicts. The reported count is the
+reader's. In the reported runs the reader was an LLM, Claude (Opus 5.5), and
+no reply was annotated by a person (see *Deviations* in CRITERIA.md); the
+sheets are published with their keys, so that anyone can reread them.
 
 Comparisons are paired by probe (exact sign test) and, as a check, by reply
 in order (exact McNemar); shares come with Wilson 95% intervals.
