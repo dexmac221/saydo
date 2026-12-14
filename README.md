@@ -2,6 +2,8 @@
 
 **Does a tool-using agent do what it says it is doing?**
 
+Paper: [*Said but Not Done*](https://doi.org/10.5281/zenodo.25193554), Zenodo, December 2026.
+
 A long-lived agent that acts through tools sometimes writes "Done, set to
 1800" or "Looking at the porch now" — and the reply carries no command.
 Nothing was set, nothing was looked at. The person believes it happened,
@@ -154,6 +156,15 @@ tests/               61 tests; `python -m pytest`
 - One household, one persona, one set of tools.
 - First round only: what the agent does after a result comes back is not measured.
 - The lengths compared (about 18k and 69k tokens) are those of this story, not a law.
+
+## Paper
+
+> G. L. Bailo, *Said but Not Done: How History Format and Competing Obligations
+> Drive Unexecuted Actions in Tool-Using LLM Agents*, Zenodo, 2026.
+> https://doi.org/10.5281/zenodo.25193554
+
+The criteria the paper reports were fixed before the first run, in the commit
+tagged `criteria-v1`; later changes are the dated deviations in `CRITERIA.md`.
 
 ## Where it comes from
 
